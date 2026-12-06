@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datazo Ofertas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday deals feed for Argentina, loud and friendly like the @datazooferta posts
+   IDEA a market-stall price tag: big orange tags, magnifier logo, "datazo" stickers
+   PICTURE orange hero band with the magnifier badge and a row of drawn products under the lens
+   COLOUR warm cream ground, orange lead, deep brown ink, yellow sticker accent; night = brown-black
+   TYPE Baloo 2 for tags and titles + Nunito Sans; LAYOUT hero band, chips, grid of price-tag cards */
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#1a0f07);--panel:light-dark(#ffffff,#2a1a0e);--line:light-dark(#f1d9bd,#4a2e18);--ink:light-dark(#2b1707,#fff3e6);--mute:light-dark(#7a5a3e,#d9bfa4);--o:#ff7a00;--o2:#ff9f1c;--y:#ffd23c;--br:#5a2d0c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:linear-gradient(160deg,#ff8a00,#ff6a00 60%,#e85400);color:#fff;padding-bottom:0}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.badge{width:clamp(84px,12vw,128px)}
+h1{font:800 clamp(38px,6vw,64px)/.95 "Baloo 2",sans-serif;margin:0;text-wrap:balance;text-shadow:0 4px 0 rgba(90,45,12,.35)}
+.lede{margin:8px 0 0;font-size:18px;max-width:52ch;color:#fff6ea}
+.row{margin-top:22px;display:block;width:100%;height:auto}
+@media(max-width:600px){.top{grid-template-columns:1fr}}
+</style>
+<section class="band hero"><div class="wrap">
+ <div class="top">
+  <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#ffd23c"/><circle cx="60" cy="60" r="56" fill="none" stroke="#5a2d0c" stroke-width="5"/><circle cx="52" cy="50" r="24" fill="#fff" stroke="#5a2d0c" stroke-width="7"/><rect x="68" y="66" width="30" height="10" rx="5" transform="rotate(45 68 66)" fill="#5a2d0c"/><text x="52" y="58" font-family="Baloo 2,Arial Black,sans-serif" font-size="24" font-weight="800" text-anchor="middle" fill="#ff7a00">$</text></svg>
+  <div>
+   <h1>Datazo Ofertas</h1>
+   <p class="lede">Te ahorro el trabajo pesado: busco los mejores precios en Mercado Libre para vos. Perfumes árabes y de diseñador, y ofertas de todo.</p>
+  </div>
+ </div>
+ <svg class="row" id="row" viewBox="0 70 1200 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:700 15px "Nunito Sans",sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+h2{font:800 clamp(26px,3.4vw,36px)/1.05 "Baloo 2",sans-serif;margin:30px 0 4px;color:var(--o)}
+.sub{color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.art{aspect-ratio:1;background:#fff;display:grid;place-items:center;padding:10px}
+.art img{width:100%;height:100%;object-fit:contain}
+.hot{position:absolute;top:10px;left:10px;background:var(--y);color:var(--br);font:800 13px "Baloo 2",sans-serif;padding:2px 10px;border-radius:999px;transform:rotate(-4deg)}
+.body{padding:12px 16px 16px;display:flex;flex-direction:column;flex:1}
+.card h3{font:800 18px/1.15 "Baloo 2",sans-serif;margin:0 0 6px;flex:1}
+.tag{display:inline-flex;align-items:baseline;gap:4px;align-self:flex-start;background:var(--o);color:#fff;font:800 24px/1 "Baloo 2",sans-serif;padding:6px 12px 4px;border-radius:8px 18px 18px 8px;white-space:nowrap}
+.tag small{font-size:14px}
+.sold{color:var(--mute);font-size:14px;margin:6px 0 12px}
+.buy{display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:12px;background:var(--br);color:#fff;font-weight:700;text-decoration:none}
+:root[data-theme=dark] .buy{background:var(--o2);color:#1a0f07}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .buy{background:var(--o2);color:#1a0f07}}
+.buy:hover{filter:brightness(1.1)}
+.note{color:var(--mute);font-size:14px;border-top:2px solid var(--line);padding-top:16px;margin-top:36px}
+.note a{color:var(--o)}
+</style>
+<section class="band"><div class="wrap">
+ <div class="filters" id="filters"></div>
+ <div id="list"></div>
+ <p class="note">Precios aproximados al 6 de diciembre de 2026: pueden cambiar, revisá el precio final en Mercado Libre. Los links son de afiliado: si comprás, puedo recibir una comisión sin costo extra para vos. Fotos de las publicaciones de Mercado Libre. Seguinos en <a href="https://www.instagram.com/datazooferta/">@datazooferta</a>.</p>
+</div></section>
+
+<script>
+{
+const items=[{"c": "Árabes hombre", "t": "Maison Alhambra Salvo EDP 100 ml", "p": "70.000", "s": "+1000 vendidos", "u": "https://meli.la/2qwJzNA", "k": "oud", "img": "p0.webp"}, {"c": "Árabes hombre", "t": "Lattafa The Kingdom Man 100 ml", "p": "68.000", "s": "+10mil vendidos", "u": "https://meli.la/2TzQUmj", "k": "oud", "img": "p1.webp"}, {"c": "Árabes hombre", "t": "Lattafa Atlas EDP 55 ml", "p": "130.290", "s": "+5mil vendidos", "u": "https://meli.la/2yssPWh", "k": "oud", "img": "p2.webp"}, {"c": "Árabes hombre", "t": "Rasasi Hawas Elixir EDP 100 ml", "p": "67.078", "s": "+1000 vendidos", "u": "https://meli.la/2wxmyL8", "k": "oud", "img": "p3.webp"}, {"c": "Árabes hombre", "t": "Maison Alhambra Yeah! EDP 100 ml", "p": "57.816", "s": "+1000 vendidos", "u": "https://meli.la/2UERiyD", "k": "oud", "img": "p4.webp"}, {"c": "Árabes hombre", "t": "Afnan 9 PM Night Out", "p": "50.133", "s": "+5mil vendidos", "u": "https://meli.la/1SHXyS6", "k": "oud", "img": "p5.webp"}, {"c": "Árabes hombre", "t": "Lattafa Asad Elixir EDP 100 ml", "p": "105.990", "s": "+100 vendidos", "u": "https://meli.la/1bXz6wW", "k": "oud", "img": "p6.webp"}, {"c": "Árabes mujer", "t": "Al Wataniah Durrat Al Aroos EDP 85 ml", "p": "71.690", "s": "+1000 vendidos", "u": "https://meli.la/2zLJxuf", "k": "oud", "img": "p7.webp"}, {"c": "Árabes mujer", "t": "Lattafa Khamrah EDP 100 ml (unisex)", "p": "70.000", "s": "+10mil vendidos", "u": "https://meli.la/16EMzaU", "k": "oud", "img": "p8.webp"}, {"c": "Árabes mujer", "t": "Lattafa Yara", "p": "63.600", "s": "+50 vendidos", "u": "https://meli.la/26Wfoq5", "k": "oud", "img": "p9.webp"}, {"c": "Árabes mujer", "t": "Katiya Oud Butterfly Effect 100 ml", "p": "70.919", "s": "+500 vendidos", "u": "https://meli.la/2aMPco5", "k": "oud", "img": "p10.webp"}, {"c": "Árabes mujer", "t": "Rasasi Hawas Diva for Her 100 ml", "p": "120.450", "s": "+100 vendidos", "u": "https://meli.la/13YaL4r", "k": "oud", "img": "p11.webp"}, {"c": "Diseñador hombre", "t": "Banderas Blue Seduction EDT 100 ml", "p": "51.250", "s": "+50mil vendidos", "u": "https://meli.la/2g2CLdd", "k": "perfume", "img": "p12.webp"}, {"c": "Diseñador hombre", "t": "Banderas The Secret EDT 100 ml", "p": "53.750", "s": "+10mil vendidos", "u": "https://meli.la/1qrPnzD", "k": "perfume", "img": "p13.webp"}, {"c": "Diseñador hombre", "t": "Rabanne Black XS EDT 100 ml", "p": "268.850", "s": "+5mil vendidos", "u": "https://meli.la/1oBAzHD", "k": "perfume", "img": "p14.webp"}, {"c": "Diseñador hombre", "t": "Carolina Herrera 212 VIP Men EDT 100 ml", "p": "169.586", "s": "+5mil vendidos", "u": "https://meli.la/2tLmGUP", "k": "perfume", "img": "p15.webp"}, {"c": "Diseñador hombre", "t": "Rabanne One Million EDT 100 ml", "p": "320.750", "s": "+5mil vendidos", "u": "https://meli.la/1eWxVRK", "k": "perfume", "img": "p16.webp"}, {"c": "Diseñador hombre", "t": "Rabanne Invictus EDP 100 ml", "p": "210.654", "s": "+1000 vendidos", "u": "https://meli.la/2icwMwR", "k": "perfume", "img": "p17.webp"}, {"c": "Diseñador hombre", "t": "Versace Pour Homme EDT 100 ml", "p": "117.108", "s": "+500 vendidos", "u": "https://meli.la/2L6AbW5", "k": "perfume", "img": "p18.webp"}, {"c": "Diseñador mujer", "t": "Shakira Dance EDT 80 ml", "p": "48.250", "s": "+10mil vendidos", "u": "https://meli.la/1tddjkP", "k": "perfume", "img": "p19.webp"}, {"c": "Diseñador mujer", "t": "Carolina Herrera Good Girl EDP 80 ml", "p": "205.722", "s": "+10mil vendidos", "u": "https://meli.la/2Ya1a2u", "k": "perfume", "img": "p20.webp"}, {"c": "Diseñador mujer", "t": "Cher Dieciocho EDP 50 ml", "p": "37.990", "s": "+10mil vendidos", "u": "https://meli.la/1ufaxsu", "k": "perfume", "img": "p21.webp"}, {"c": "Diseñador mujer", "t": "Banderas Her Secret Temptation EDT 80 ml", "p": "46.000", "s": "+10mil vendidos", "u": "https://meli.la/2vcbyT8", "k": "perfume", "img": "p22.webp"}, {"c": "Diseñador mujer", "t": "Banderas Her Golden Secret EDT 80 ml", "p": "40.500", "s": "+5mil vendidos", "u": "https://meli.la/19vT7Nw", "k": "perfume", "img": "p23.webp"}, {"c": "Diseñador mujer", "t": "CH Carolina Herrera EDT 100 ml", "p": "270.500", "s": "+5mil vendidos", "u": "https://meli.la/1yYAMTA", "k": "perfume", "img": "p24.webp"}, {"c": "Diseñador mujer", "t": "Carolina Herrera 212 VIP Rosé 80 ml", "p": "347.800", "s": "+5mil vendidos", "u": "https://meli.la/2cGRdz2", "k": "perfume", "img": "p25.webp"}, {"c": "Ofertas", "t": "Auriculares Xiaomi Redmi Buds 6 Play", "p": "25.900", "s": "+250mil vendidos", "u": "https://meli.la/2sQUGAh", "k": "phones", "img": "p26.webp"}, {"c": "Ofertas", "t": "Smart TV Philco 43\" Android TV", "p": "415.999", "s": "+1000 vendidos", "u": "https://meli.la/2tk52ZP", "k": "tv", "img": "p27.webp"}, {"c": "Ofertas", "t": "Kit mancuernas y barra 25 kg", "p": "84.574", "s": "+10mil vendidos", "u": "https://meli.la/11hUxUZ", "k": "dumbbell", "img": "p28.webp"}, {"c": "Ofertas", "t": "Batería de cocina Hudson granito 9 piezas", "p": "183.898", "s": "+10mil vendidos", "u": "https://meli.la/1419BM2", "k": "pot", "img": "p29.webp"}, {"c": "Ofertas", "t": "Turbo ventilador Kacemaster 10\"", "p": "38.079", "s": "+1000 vendidos", "u": "https://meli.la/1bfz1U2", "k": "fan", "img": "p30.webp"}, {"c": "Ofertas", "t": "Maquinita de pelo Gadnic CP160", "p": "17.398", "s": "+1000 vendidos", "u": "https://meli.la/2Qt2NRG", "k": "trimmer", "img": "p31.webp"}, {"c": "Ofertas", "t": "Cepillo alisador secador eléctrico", "p": "17.003", "s": "+50mil vendidos", "u": "https://meli.la/1TnFaF8", "k": "brush", "img": "p32.webp"}, {"c": "Ofertas", "t": "Pack x4 reflectores solares LED con sensor", "p": "30.879", "s": "+10mil vendidos", "u": "https://meli.la/1fDJjj7", "k": "solar", "img": "p33.webp"}, {"c": "Ofertas", "t": "Silla de camping plegable Mafez", "p": "26.999", "s": "+500 vendidos", "u": "https://meli.la/1ZV7t4V", "k": "chair", "img": "p34.webp"}, {"c": "Ofertas", "t": "Árbol de Navidad pino frondoso 120 cm", "p": "32.900", "s": "+1000 vendidos", "u": "https://meli.la/32CBY3D", "k": "tree", "img": "p35.webp"}, {"c": "Ofertas", "t": "Cortinas LED 300 luces navideñas", "p": "13.890", "s": "+10mil vendidos", "u": "https://meli.la/1n8c1A7", "k": "lights", "img": "p36.webp"}, {"c": "Ofertas", "t": "Set de herramientas llave tubo 46 piezas", "p": "14.200", "s": "+10mil vendidos", "u": "https://meli.la/2YgopQa", "k": "tools", "img": "p37.webp"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=['#ff7a00','#ffd23c','#e84a5f','#2ec4b6','#8f5cff','#ff9f1c','#3a86ff','#ff5d8f'];
+const ill=(k,c)=>{const d='#5a2d0c',hi='rgba(255,255,255,.4)',sh='rgba(0,0,0,.18)';const A={
+perfume:`<rect x="66" y="14" width="28" height="22" rx="4" fill="#e9c46a"/><rect x="72" y="34" width="16" height="12" fill="${hi}"/><path d="M40 58q0-14 14-14h52q14 0 14 14v68q0 18-18 18H58q-18 0-18-18z" fill="${c}"/><path d="M48 60q0-8 8-8h10v86h-8q-10 0-10-10z" fill="#fff" opacity=".3"/><rect x="58" y="88" width="44" height="22" rx="3" fill="#fff" opacity=".9"/>`,
+oud:`<rect x="70" y="6" width="20" height="30" rx="10" fill="#e9c46a"/><path d="M80 34l42 32-42 80-42-80z" fill="${c}"/><path d="M80 34l42 32H38z" fill="#fff" opacity=".28"/><path d="M80 34v112l-42-80z" fill="${sh}"/><rect x="66" y="80" width="28" height="20" rx="3" fill="#e9c46a"/>`,
+phones:`<rect x="30" y="56" width="40" height="64" rx="20" fill="${c}"/><rect x="90" y="56" width="40" height="64" rx="20" fill="${c}"/><circle cx="50" cy="76" r="10" fill="${d}"/><circle cx="110" cy="76" r="10" fill="${d}"/><rect x="36" y="60" width="8" height="40" rx="4" fill="${hi}"/>`,
+tv:`<rect x="14" y="28" width="132" height="84" rx="6" fill="${d}"/><rect x="22" y="36" width="116" height="68" rx="3" fill="${c}"/><path d="M30 92l24-24 16 14 22-26 38 36z" fill="#fff" opacity=".45"/><rect x="66" y="112" width="28" height="10" fill="${d}"/><rect x="48" y="122" width="64" height="6" rx="3" fill="${d}"/>`,
+dumbbell:`<rect x="18" y="52" width="20" height="56" rx="5" fill="${c}"/><rect x="38" y="44" width="16" height="72" rx="5" fill="${c}"/><rect x="106" y="44" width="16" height="72" rx="5" fill="${c}"/><rect x="122" y="52" width="20" height="56" rx="5" fill="${c}"/><rect x="54" y="74" width="52" height="12" rx="4" fill="#9aa0a6"/>`,
+pot:`<path d="M30 70h100v40q0 24-24 24H54q-24 0-24-24z" fill="${c}"/><rect x="22" y="62" width="116" height="12" rx="6" fill="${d}"/><rect x="72" y="46" width="16" height="12" rx="4" fill="${d}"/><rect x="8" y="78" width="22" height="8" rx="4" fill="${d}"/><rect x="130" y="78" width="22" height="8" rx="4" fill="${d}"/><rect x="38" y="80" width="10" height="40" rx="5" fill="${hi}"/>`,
+fan:`<circle cx="80" cy="70" r="46" fill="none" stroke="${d}" stroke-width="6"/>${[0,120,240].map(a=>`<ellipse cx="80" cy="46" rx="12" ry="24" fill="${c}" transform="rotate(${a} 80 70)"/>`).join('')}<circle cx="80" cy="70" r="9" fill="${d}"/><rect x="74" y="116" width="12" height="22" fill="${d}"/><rect x="50" y="136" width="60" height="10" rx="5" fill="${d}"/>`,
+trimmer:`<rect x="58" y="34" width="44" height="112" rx="20" fill="${c}"/><rect x="62" y="16" width="36" height="24" rx="4" fill="#cfd6e6"/>${[0,1,2,3,4,5].map(i=>`<rect x="${64+i*5.5}" y="8" width="3" height="12" fill="#cfd6e6"/>`).join('')}<rect x="66" y="80" width="28" height="16" rx="3" fill="${d}" opacity=".7"/>`,
+brush:`<rect x="70" y="80" width="20" height="70" rx="10" fill="${d}"/><rect x="52" y="14" width="56" height="74" rx="26" fill="${c}"/>${[0,1,2,3].map(r=>[0,1,2].map(q=>`<circle cx="${66+q*14}" cy="${30+r*15}" r="3" fill="${d}"/>`).join('')).join('')}`,
+solar:`<rect x="34" y="20" width="92" height="56" rx="4" fill="#24467a"/>${[0,1,2].map(i=>`<line x1="${34+(i+1)*23}" y1="20" x2="${34+(i+1)*23}" y2="76" stroke="#8fb3ff" stroke-width="2"/>`).join('')}<rect x="76" y="76" width="8" height="30" fill="${d}"/><rect x="50" y="104" width="60" height="30" rx="6" fill="${c}"/><rect x="58" y="110" width="44" height="18" rx="3" fill="#fff8d6"/>`,
+chair:`<path d="M40 40h80l-8 50H48z" fill="${c}"/><path d="M36 90h88v12H36z" fill="${d}"/><path d="M48 102l-14 44M112 102l14 44M60 102l40 44M100 102l-40 44" stroke="${d}" stroke-width="6" stroke-linecap="round"/>`,
+tree:`<path d="M80 10l40 50H96l34 40H30l34-40H40z" fill="#2e8b57"/><path d="M80 10l40 50H96l34 40H80z" fill="${sh}"/><rect x="72" y="100" width="16" height="22" fill="${d}"/><rect x="58" y="122" width="44" height="18" rx="4" fill="${c}"/>${[[60,64],[98,78],[70,88],[88,46]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="${PAL[i+1]}"/>`).join('')}`,
+lights:`<path d="M14 40q66 40 132 0" fill="none" stroke="${d}" stroke-width="3"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="${24+i*19}" y1="${46+Math.sin(i/6*Math.PI)*18}" x2="${24+i*19}" y2="${100+i%3*16}" stroke="${d}" stroke-width="2"/><ellipse cx="${24+i*19}" cy="${108+i%3*16}" rx="6" ry="9" fill="${PAL[i%PAL.length]}"/>`).join('')}`,
+tools:`<rect x="20" y="56" width="120" height="76" rx="8" fill="${c}"/><rect x="20" y="56" width="120" height="16" rx="8" fill="${d}" opacity=".6"/><rect x="58" y="40" width="44" height="20" rx="6" fill="none" stroke="${d}" stroke-width="6"/>${[0,1,2,3,4,5].map(i=>`<rect x="${32+i*17}" y="84" width="10" height="${26+i%2*10}" rx="3" fill="#cfd6e6"/>`).join('')}`};
+return `<svg viewBox="0 0 160 160" aria-hidden="true"><ellipse cx="80" cy="152" rx="54" ry="6" fill="rgba(0,0,0,.18)"/>${A[k]||A.perfume}</svg>`};
+
+// hero row: products under the lens
+{const ks=['oud','perfume','phones','tv','oud','perfume','dumbbell','fan','perfume','oud','tree','lights','perfume','tools','oud','brush'];
+document.getElementById('row').innerHTML=ks.map((k,i)=>`<g transform="translate(${i*75+4},${82+(i%2)*6}) scale(.5)">${ill(k,PAL[i%PAL.length]).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join('')+'<rect y="160" width="1200" height="10" fill="#5a2d0c" opacity=".35"/>';}
+
+const SECT={'Árabes hombre':'Perfumes árabes para hombre','Árabes mujer':'Perfumes árabes para mujer','Diseñador hombre':'Perfumes de diseñador para hombre','Diseñador mujer':'Perfumes de diseñador para mujer','Ofertas':'Ofertas de todo'};
+const SUB={'Árabes hombre':'Duran un montón y rinden más que muchos importados.','Árabes mujer':'Dulces, intensos y con mucha estela.','Diseñador hombre':'Los clásicos que nunca fallan.','Diseñador mujer':'Los más vendidos de las grandes marcas.','Ofertas':'Lo más vendido de Mercado Libre, con descuento y envío.'};
+const cats=['Todo','Perfumes',...Object.keys(SECT)];
+let cur='Todo';
+try{const s=localStorage.getItem('dz-cat');if(s&&cats.includes(s))cur=s}catch(e){}
+const fil=document.getElementById('filters'),list=document.getElementById('list');
+const card=(it,i)=>`<article class="card">${/10mil|50mil|250mil/.test(it.s)?'<span class="hot">Datazo</span>':''}<div class="art"><img src="${esc(it.img)}" alt="${esc(it.t)}" loading="lazy"></div><div class="body"><h3>${esc(it.t)}</h3><span class="tag"><small>$</small>${esc(it.p)}</span><p class="sold">${esc(it.s)} en Mercado Libre</p><a class="buy" href="${esc(it.u)}" rel="sponsored noopener" target="_blank">Ver en Mercado Libre</a></div></article>`;
+function render(){
+ fil.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c==='Todo'?'Todo':c==='Perfumes'?'Todos los perfumes':SECT[c].replace('Perfumes ','').replace(/^./,m=>m.toUpperCase()))}</button>`).join('');
+ const show=Object.keys(SECT).filter(c=>cur==='Todo'||cur===c||(cur==='Perfumes'&&c!=='Ofertas'));
+ let n=0;
+ list.innerHTML=show.map(c=>`<h2>${esc(SECT[c])}</h2><p class="sub">${esc(SUB[c])}</p><div class="grid">${items.filter(it=>it.c===c).map(it=>card(it,n++)).join('')}</div>`).join('');
+}
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('dz-cat',cur)}catch(err){}render()});
+render();
+}
+</script>
+</body></html>
